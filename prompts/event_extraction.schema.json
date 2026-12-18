@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ticker", "accession", "evidence", "interpretation", "stance", "uncertainty", "uncertainty_reason"],
+  "properties": {
+    "ticker": {"type": "string"},
+    "accession": {"type": "string"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["passage_id", "quote", "interpretation", "direction"],
+        "properties": {
+          "passage_id": {"type": "string"},
+          "quote": {"type": "string"},
+          "interpretation": {"type": "string"},
+          "direction": {"type": "string", "enum": ["favorable", "unfavorable", "neutral"]}
+        }
+      }
+    },
+    "interpretation": {"type": "string"},
+    "stance": {"type": "string", "enum": ["supportive", "mixed", "adverse"]},
+    "uncertainty": {"type": "string", "enum": ["low", "medium", "high"]},
+    "uncertainty_reason": {"type": "string"}
+  }
+}
