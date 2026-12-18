@@ -30,6 +30,23 @@ def test_html_extracts_numbered_passages_and_excludes_script():
         ("P2", "Costs rose."),
     ]
 
+
+def test_html_keeps_financial_row_labels_values_and_headers_together():
+    html = b"""
+    <p>Net sales (in millions)</p>
+    <table>
+      <tr><th></th><th><div>2025</div></th><th><div>2024</div></th></tr>
+      <tr><td><div>iPhone</div></td><td>$</td><td><p>44,582</p></td><td>$</td><td>39,296</td></tr>
+      <tr><td><div>Mac</div></td><td><div>8,046</div></td><td>7,009</td></tr>
+    </table>
+    <div>Fiscal quarter ended June 28, 2025.</div>
+    """
+    assert [passage.text for passage in extract_passages(html, ".htm")] == [
+        "Net sales (in millions)", "2025 2024", "iPhone $ 44,582 $ 39,296",
+        "Mac 8,046 7,009", "Fiscal quarter ended June 28, 2025.",
+    ]
+
+
 def test_excludes_wrong_issuer_unknown_date_and_duplicate(archive, settings):
     directory, _ = archive
     path = directory / "filings.json"

@@ -30,6 +30,28 @@ def test_rejects_invalid_json_wrong_passage_and_invented_quote(extractor, filing
     raw = (fixture_dir / "model_response_invalid.json").read_text(encoding="utf-8")
     assert extractor.verify(filing, raw) == (None, "evidence_quote_mismatch")
 
+
+def test_verifies_a_complete_table_row_but_rejects_cross_row_quotes(extractor, filing, payload):
+    passages = extract_passages(
+        b"<table><tr><td><div>iPhone</div></td><td>$ 44,582</td><td>$ 39,296</td></tr>"
+        b"<tr><td><div>Mac</div></td><td>8,046</td><td>7,009</td></tr></table>",
+        ".htm",
+    )
+    filing = filing.model_copy(update={"passages": passages})
+    payload["evidence"] = [{
+        "passage_id": "P1",
+        "quote": "iPhone $ 44,582 $ 39,296",
+        "interpretation": "iPhone sales grew over the comparison period.",
+        "direction": "favorable",
+    }]
+    analysis, issue = extractor.verify(filing, json.dumps(payload))
+    assert analysis is not None
+    assert issue is None
+
+    payload["evidence"][0]["quote"] = "iPhone $ 44,582 $ 39,296 Mac 8,046"
+    assert extractor.verify(filing, json.dumps(payload)) == (None, "evidence_quote_mismatch")
+
+
 def test_timeout_returns_a_record_without_approval(extractor, filing):
     def timeout(request):
         raise httpx.ReadTimeout("fixture", request=request)

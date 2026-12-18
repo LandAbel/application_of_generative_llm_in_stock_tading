@@ -15,7 +15,7 @@ from .settings import Asset, PriceSettings, Settings, config_for_archive
 
 
 PRICE_COLUMNS = {"ticker", "session", "open", "close", "currency", "price_basis"}
-EXTRACTION_VERSION = "exhibit-blocks-v1"
+EXTRACTION_VERSION = "exhibit-blocks-v2"
 
 
 def digest(content: bytes) -> str:
