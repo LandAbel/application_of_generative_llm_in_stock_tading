@@ -1,0 +1,16 @@
+{
+  "ticker": "AAPL",
+  "accession": "0000320193-23-990104",
+  "evidence": [
+    {
+      "passage_id": "P1",
+      "quote": "Revenue increased 80 percent",
+      "interpretation": "Revenue grew at an exceptional pace.",
+      "direction": "favorable"
+    }
+  ],
+  "interpretation": "The growth figure supports a favorable interpretation.",
+  "stance": "supportive",
+  "uncertainty": "low",
+  "uncertainty_reason": "The response claims to cite an explicit comparison."
+}
