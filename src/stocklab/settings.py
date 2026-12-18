@@ -63,6 +63,7 @@ class StrategySettings(Contract):
     rsi_period: int = Field(ge=2)
     entry_rsi_cap: float = Field(ge=0, le=100)
     max_filing_age_days: int = Field(ge=0)
+    allow_mixed_earnings_entries: bool = False
 
     @property
     def minimum_closes(self) -> int:

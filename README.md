@@ -153,6 +153,15 @@ adjusted-results reconciliation triggers high uncertainty and blocks new
 entries. The packet preserves the applicable accounting or quarter-length
 disclosure for review.
 
+The earnings-filtered strategy defaults to supportive evidence for new
+entries. To allow reviewed mixed evidence to defer to the price signal, set
+`allow_mixed_earnings_entries = true` in the existing `[strategy]` section of
+`config/local.toml` before starting an extraction run. Adverse or
+high-uncertainty evidence still blocks entries. The filing age limit, review
+requirement, price checks, and exit rules apply in both modes. An omitted or
+false setting uses the original rule. Compare the modes under distinct
+development run IDs.
+
 The local archive covers the 2022–2023 development cutoffs, including the
 October 2021 release available at the first cutoff. For model comparisons, use
 the same development exhibits, prompt, schema and settings. Compare exact-source

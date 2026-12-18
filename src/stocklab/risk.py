@@ -45,5 +45,7 @@ def decide(
     if indicators.rsi >= rules.entry_rsi_cap:
         return Ruling(Action.HOLD, "rsi_at_or_above_cap", exposure)
     if policy == Policy.FILTERED and analysis is not None and analysis.stance != Stance.SUPPORTIVE:
+        if rules.allow_mixed_earnings_entries and analysis.stance == Stance.MIXED:
+            return Ruling(Action.BUY, "mixed_earnings_entry_allowed", 1)
         return Ruling(Action.HOLD, f"earnings_{analysis.stance.value}", exposure)
     return Ruling(Action.BUY, "entry_checks_passed", 1)

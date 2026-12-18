@@ -40,6 +40,7 @@ sma_window = 20
 rsi_period = 14
 entry_rsi_cap = 70
 max_filing_age_days = 105
+allow_mixed_earnings_entries = false
 
 [simulation]
 initial_cash = 10000.0
