@@ -1,0 +1,57 @@
+# Paths are relative to this configuration file.
+[paths]
+prices = "../data/prices.csv"
+filings = "../data/filings.json"
+prompt = "../prompts/event_extraction.md"
+schema = "../prompts/event_extraction.schema.json"
+runs = "../runs"
+
+[asset]
+ticker = "AAPL"
+cik = "0000320193"
+calendar = "NASDAQ"
+currency = "USD"
+
+[prices]
+# Normalized CSV columns: ticker,session,open,close,currency,price_basis.
+# Session is YYYY-MM-DD. Use price_basis=split_only for both price fields.
+source_url = "https://www.nasdaq.com/market-activity/stocks/aapl/historical"
+# Set the actual timestamp for this copy of the input.
+# retrieved_at = 2025-01-01T00:00:00Z
+# Set to true after verifying the split-only basis and source history.
+split_adjustments_verified = false
+
+# The filings file is a JSON array. For each exhibit, supply ticker, cik,
+# accession, form, item, exhibit, period_end, filing_date, accepted_at,
+# source_url, retrieved_at and file (relative HTML or UTF-8 text path).
+# Optional published_at is a known later release time. Timestamps need offsets.
+# Use a separate accession and file for each 8-K/A.
+
+[schedule]
+warmup_start = 2021-01-01
+development_start = 2022-01-01
+development_end = 2023-12-31
+test_start = 2024-01-01
+test_end = 2025-12-31
+cutoff_et = 18:00:00
+
+[strategy]
+sma_window = 20
+rsi_period = 14
+entry_rsi_cap = 70
+max_filing_age_days = 105
+
+[simulation]
+initial_cash = 10000.0
+fee_bps = 10.0
+
+[model]
+# HTTPS OpenAI-compatible Chat Completions endpoint with JSON Schema support.
+endpoint = "https://api.openai.com/v1/chat/completions"
+revision = "gpt-4.1-mini-2025-04-14"
+# To set a key in the ignored config/local.toml, use api_key = "YOUR_OPENAI_API_KEY".
+api_key_env = "OPENAI_API_KEY"
+temperature = 0.0
+max_completion_tokens = 2000
+timeout_seconds = 45.0
+prompt_version = "1"
