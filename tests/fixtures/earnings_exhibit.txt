@@ -1,2 +1,26 @@
-Revenue increased 8 percent from the same quarter a year earlier.
-Operating costs increased 2 percent over the same period.
+CONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)
+(In millions, except number of shares, which are reflected in thousands, and per-share amounts)
+Three Months Ended
+September 30, 2023 September 24, 2022
+Net sales:
+Total net sales (1) $ 108 $ 100
+Earnings per share:
+Diluted $ 1.53 $ 1.50
+Shares used in computing earnings per share:
+Diluted 15,400 16,000
+(1) Net sales by reportable segment:
+Americas $ 43 $ 40
+Europe 32 30
+Greater China 16 15
+Japan 9 8
+Rest of Asia Pacific 8 7
+Total net sales $ 108 $ 100
+(1) Net sales by category:
+iPhone $ 54 $ 50
+Mac 11 10
+iPad 11 10
+Wearables, Home and Accessories 11 10
+Services 21 20
+Total net sales $ 108 $ 100
+CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited)
+Apple reported a record installed device base.

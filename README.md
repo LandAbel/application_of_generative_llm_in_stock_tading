@@ -69,13 +69,13 @@ each phase and attempt. The commands below show the frozen test phase.
 uv run --locked --no-editable stocklab --config config/local.toml extract --phase test --run-id test-evidence
 ```
 
-Before evaluating, compare each entry in
-`runs/test-evidence/extractions.jsonl` with its archived exhibit. Check that the
-quotes support the interpretations and stance. Record one approval or
-rejection per extraction key with the reason.
+Before evaluating, compare each entry's `decision_support` packet in
+`runs/test-evidence/extractions.jsonl` with its archived exhibit. Check the
+quoted source rows, quarter dates, reported figures, units, and any basis
+notes. Record one approval or rejection per extraction key with the reason.
 
 ```powershell
-uv run --locked --no-editable stocklab --config config/local.toml review --run-id test-evidence --key YOUR_EXTRACTION_KEY --verdict approved --note "Reviewed the quotes and interpretation against the exhibit."
+uv run --locked --no-editable stocklab --config config/local.toml review --run-id test-evidence --key YOUR_EXTRACTION_KEY --verdict approved --note "Verified the reported figures, quarter dates, and comparison basis against the exhibit."
 uv run --locked --no-editable stocklab --config config/local.toml evaluate --source-run test-evidence --run-id test-score
 uv run --locked --no-editable stocklab --config config/local.toml replay --source-run test-score --run-id test-replay
 ```
@@ -128,11 +128,37 @@ The local test run `aapl-test-price-baseline` was reproduced by
 `aapl-test-price-replay` using its archived inputs. These are price-only
 simulation results.
 
-The local SEC filing inventory identifies 17 Item 2.02 accessions for the two
-phases, including the release preceding the first development cutoff. The
-exhibit downloads returned HTTP 403, and the configured model credential was
-absent. The earnings-filtered run and filtered-minus-baseline result are
-pending.
+The original and revised-quote runs on the 2024–2025 period recorded 0% for the
+earnings-filtered policy. The revised parser improved exact quote matches from
+zero to eight of nine exhibits. Independent AI-assisted review approved one
+extraction with a mixed stance. These runs precede the reported-comparison
+contract below.
+
+## Reviewable earnings comparisons
+
+The model selects exact source rows for reported net sales and diluted EPS. It
+can also cite product and geographic sales from the same statement. StockLab
+verifies that the rows belong to Apple’s statement of operations and match the
+current and prior-year three-month columns. It records the source passages,
+quarter-end dates, units, reported values, and calculated percentage changes.
+The packet includes all verified product and geographic comparisons, including
+declines the model omitted.
+
+The policy treats the evidence as supportive when both headline measures rise
+and every tracked product and region is flat or higher. It treats the evidence
+as adverse when both headline measures fall and every tracked product and region
+is flat or lower. Other combinations are mixed. Incomplete coverage, a
+nonpositive comparison base, unequal quarter lengths, or a separately disclosed
+adjusted-results reconciliation triggers high uncertainty and blocks new
+entries. The packet preserves the applicable accounting or quarter-length
+disclosure for review.
+
+The local archive covers the 2022–2023 development cutoffs, including the
+October 2021 release available at the first cutoff. For model comparisons, use
+the same development exhibits, prompt, schema and settings. Compare exact-source
+verification, reviewer approval, and eligibility for an entry as separate
+counts. Keep model comparison runs separate from the archived 2024–2025
+evaluation.
 
 ## Method and limitations
 
@@ -147,5 +173,6 @@ The earnings rule gates new long entries. Fills occur at the next regular open,
 with 10 basis points per side by default, zero cash yield, and no dividends.
 The simulation excludes slippage and intraday drawdown. It studies one stock
 and a limited set of earnings releases. Citation matching checks the supplied
-text, and human review checks its interpretation. Model training exposure to
-subsequent events remains a source of possible look-ahead bias.
+text, and human review checks the figures and their accounting and period
+context. Model training exposure to subsequent events remains a source of
+possible look-ahead bias.

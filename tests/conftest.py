@@ -6,7 +6,7 @@ import pytest
 
 from stocklab.events import EventExtractor
 from stocklab.ingestion import PriceSeries, archive_inputs, read_filings
-from stocklab.models import EventAnalysis, EventResult
+from stocklab.models import EventResult
 from stocklab.settings import load_settings
 from stocklab.validation import SnapshotBuilder
 
@@ -84,7 +84,8 @@ def extractor(settings):
 
 
 @pytest.fixture
-def approved(fixture_dir):
-    return EventResult(analysis=EventAnalysis.model_validate_json(
-        (fixture_dir / "model_response_valid.json").read_text(encoding="utf-8")
-    ))
+def approved(fixture_dir, extractor, filing):
+    raw = (fixture_dir / "model_response_valid.json").read_text(encoding="utf-8")
+    analysis, issue = extractor.verify(filing, raw)
+    assert issue is None
+    return EventResult(analysis=analysis)

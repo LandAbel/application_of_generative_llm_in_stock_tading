@@ -1,6 +1,7 @@
 """Input, snapshot, model output, and decision contracts."""
 
 from datetime import date
+from decimal import Decimal
 from enum import Enum
 from typing import Annotated, Literal, Optional
 
@@ -96,11 +97,26 @@ class Uncertainty(str, Enum):
     HIGH = "high"
 
 
-class Citation(Contract):
+class SourceQuote(Contract):
     passage_id: NonEmpty
     quote: NonEmpty
+
+
+class Citation(SourceQuote):
     interpretation: NonEmpty
     direction: Literal["favorable", "unfavorable", "neutral"]
+
+
+class ReportedComparison(Contract):
+    source: SourceQuote
+    metric: NonEmpty
+    unit: Literal["USD millions", "USD per share"]
+    basis: Literal["reported GAAP"] = "reported GAAP"
+    current_period_end: date
+    prior_period_end: date
+    current: Decimal
+    prior: Decimal
+    change_pct: Optional[Decimal]
 
 
 class EventAnalysis(Contract):
@@ -111,6 +127,9 @@ class EventAnalysis(Contract):
     stance: Stance
     uncertainty: Uncertainty
     uncertainty_reason: NonEmpty
+    comparisons: tuple[ReportedComparison, ...] = ()
+    comparison_header: Optional[SourceQuote] = None
+    basis_notes: tuple[SourceQuote, ...] = ()
 
 
 class EventResult(Contract):

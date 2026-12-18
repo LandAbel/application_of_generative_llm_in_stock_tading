@@ -49,6 +49,8 @@ def test_reviewed_comparison_replays_offline(config_path, fixture_dir, settings,
     runs = settings.paths.runs
     [record] = read_log(runs / "evidence/extractions.jsonl")
     assert record["issue"] is None
+    assert record["decision_support"]["stance"] == "supportive"
+    assert record["decision_support"]["comparisons"][0]["change_pct"] == "8.00"
 
     def unexpected_client(_):
         raise AssertionError("This operation must run offline")

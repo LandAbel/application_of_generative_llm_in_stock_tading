@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from pydantic import AwareDatetime
 from referencing import Registry
 
+from .earnings import EarningsSelection, verify_selection
 from .ingestion import digest
 from .models import Contract, EventAnalysis, EventResult, Filing, Snapshot, Stance, Uncertainty
 from .settings import ModelSettings
@@ -23,6 +24,7 @@ class Extraction(Contract):
     raw_response: Optional[str] = None
     provider_model: Optional[str] = None
     issue: Optional[str] = None
+    decision_support: Optional[EventAnalysis] = None
 
 
 class Review(Contract):
@@ -137,7 +139,9 @@ class EventExtractor:
         elif choice.get("finish_reason") != "stop":
             issue = "model_response_incomplete"
         else:
-            _, issue = self.verify(filing, record.raw_response)
+            analysis, issue = self.verify(filing, record.raw_response)
+            if analysis is not None and analysis.comparisons:
+                record = record.model_copy(update={"decision_support": analysis})
         return record.model_copy(update={"issue": issue})
 
     def verify(
@@ -149,6 +153,8 @@ class EventExtractor:
             payload = json.loads(raw, object_pairs_hook=unique_fields)
             if not self.validator.is_valid(payload):
                 return None, "model_schema_invalid"
+            if self.schema.get("title") == "QuarterlyEvidenceSelection":
+                return verify_selection(filing, EarningsSelection.model_validate(payload))
             analysis = EventAnalysis.model_validate(payload)
         except ValueError:
             return None, "model_schema_invalid"
@@ -197,6 +203,8 @@ class EventExtractor:
         analysis, issue = self.verify(filing, record.raw_response)
         if issue:
             return EventResult(key=key, issue=issue)
+        if record.decision_support is not None and record.decision_support != analysis:
+            return EventResult(key=key, issue="evidence_packet_mismatch")
         review = reviews.get(key)
         if review is None:
             return EventResult(key=key, issue="evidence_unreviewed")

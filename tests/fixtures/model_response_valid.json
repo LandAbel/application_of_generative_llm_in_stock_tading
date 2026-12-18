@@ -3,20 +3,12 @@
   "accession": "0000320193-23-990104",
   "evidence": [
     {
-      "passage_id": "P1",
-      "quote": "Revenue increased 8 percent",
-      "interpretation": "Revenue grew year over year.",
-      "direction": "favorable"
+      "passage_id": "P6",
+      "quote": "Total net sales (1) $ 108 $ 100"
     },
     {
-      "passage_id": "P2",
-      "quote": "Operating costs increased 2 percent",
-      "interpretation": "Higher costs count against the revenue growth.",
-      "direction": "unfavorable"
+      "passage_id": "P8",
+      "quote": "Diluted $ 1.53 $ 1.50"
     }
-  ],
-  "interpretation": "Revenue growth provides support, with rising costs as counterevidence.",
-  "stance": "supportive",
-  "uncertainty": "low",
-  "uncertainty_reason": "Both year-over-year comparisons are explicit in the exhibit."
+  ]
 }

@@ -54,4 +54,4 @@ api_key_env = "OPENAI_API_KEY"
 temperature = 0.0
 max_completion_tokens = 2000
 timeout_seconds = 45.0
-prompt_version = "2"
+prompt_version = "3"
