@@ -5,6 +5,10 @@ whether an earnings filter improves a price-only SMA and RSI strategy after
 transaction costs. The model extracts evidence from one dated SEC exhibit.
 Python verifies citations, applies the trading rules, and simulates fills.
 
+See the [Pathway C submission report](submission.md) for the historical results,
+worked decisions and limitations. The companion `submission-replay.zip` includes
+the archived evidence and offline reproduction instructions.
+
 ## Setup
 
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
@@ -61,9 +65,10 @@ output.
 
 ## Run and replay an evaluation
 
-Start with `--phase development`. Use the 2022–2023 period to check the workflow
-and freeze the settings before the 2024–2025 test. Use distinct run IDs for
-each phase and attempt. The commands below show the frozen test phase.
+Start with `--phase development` to check the workflow on the 2022–2023 period.
+For out-of-sample evaluation, freeze the settings before examining the evaluation
+period. Use distinct run IDs for each phase and attempt. The commands below use
+the configured 2024–2025 test schedule.
 
 ```powershell
 uv run --locked --no-editable stocklab --config config/local.toml extract --phase test --run-id test-evidence
@@ -126,13 +131,22 @@ test's final liquidation takes place at the January 5, 2026 opening.
 Development omits intervals whose outcomes would reach the test period.
 The local test run `aapl-test-price-baseline` was reproduced by
 `aapl-test-price-replay` using its archived inputs. These are price-only
-simulation results.
+simulation results. The 2024–2025 interval informed changes to the extraction
+contract and the mixed-entry rule, so the final filter comparison is exploratory.
 
 The original and revised-quote runs on the 2024–2025 period recorded 0% for the
 earnings-filtered policy. The revised parser improved exact quote matches from
 zero to eight of nine exhibits. Independent AI-assisted review approved one
 extraction with a mixed stance. These runs precede the reported-comparison
 contract below.
+
+### Entry policy comparison
+
+![AAPL simulation results for 2024–2025. The mixed-entry filter returned 14.96% after fees with 20.62% maximum drawdown and 22 fills. The price-only baseline returned 14.08% with 16.38% drawdown and 26 fills. The strict earnings filter had zero return, drawdown, and fills.](docs/figures/aapl-2024-2025-policy-results.svg)
+
+*The mixed-entry filter earned 0.88 percentage points more than the price-only
+baseline and had a 4.24 percentage point deeper maximum drawdown. Both earnings
+filters used the same nine reviewed SEC exhibits and 104 weekly decision dates.*
 
 ## Reviewable earnings comparisons
 
@@ -182,6 +196,6 @@ The earnings rule gates new long entries. Fills occur at the next regular open,
 with 10 basis points per side by default, zero cash yield, and no dividends.
 The simulation excludes slippage and intraday drawdown. It studies one stock
 and a limited set of earnings releases. Citation matching checks the supplied
-text, and human review checks the figures and their accounting and period
-context. Model training exposure to subsequent events remains a source of
-possible look-ahead bias.
+text. The final archives record offline source checks of figures and their
+accounting and period context, with no named human reviewer. Model training
+exposure to subsequent events remains a source of possible look-ahead bias.
